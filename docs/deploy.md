@@ -168,8 +168,13 @@ Shared demo accounts never get email, so demo visitors cannot make the app send 
 
 ## Keeping it alive
 
-Free Supabase projects pause after about a week with no activity. Open the demo at least
-weekly, or restore the project from the dashboard before sharing the link.
+Free Supabase projects pause after about a week with no activity. Two daily jobs call
+`/api/health`, which runs one small query on the database:
+
+- Vercel Cron at 18:00 UTC (`vercel.json`)
+- GitHub Actions at 06:17 UTC (`.github/workflows/keep-alive.yml`). GitHub turns scheduled
+  workflows off in public repositories after 60 days without repository activity, so the
+  Vercel job is the one to rely on.
 
 ## Later milestones
 
